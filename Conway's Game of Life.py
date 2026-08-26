@@ -10,10 +10,16 @@ class Game:
 
         self.paused = False
 
-        size_width = (os.get_terminal_size().columns - 3) // 2
-        size_height = os.get_terminal_size().lines - 3
-        width = size_width
-        height = size_height
+        # PyCharm's run console isn't a real terminal, so this raises there.
+        try:
+            size = os.get_terminal_size()
+            width = (size.columns - 3) // 2
+            height = size.lines - 3
+            if width < 10 or height < 10:
+                raise OSError
+        except OSError:
+            width = 58
+            height = 27
         self.width = width
         self.height = height
         self.grid = [[Cell(x, y) for x in range(self.width)] for y in range(self.height)]
